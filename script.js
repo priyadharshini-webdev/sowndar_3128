@@ -578,3 +578,45 @@
     })();
   window.goToPage = goToPage;
 })();
+
+(function () {
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  if (!audio || !btn) return;
+
+  const savedTime = parseFloat(sessionStorage.getItem("bgMusicTime") || "0");
+  const isMuted = sessionStorage.getItem("bgMusicMuted") === "true";
+
+  if (!isNaN(savedTime) && savedTime > 0) audio.currentTime = savedTime;
+  audio.muted = isMuted;
+  btn.textContent = isMuted ? "🔇" : "🔊";
+
+  function tryPlay() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        btn.textContent = audio.muted ? "🔇" : "🔊";
+      }).catch(() => {});
+    }
+  }
+
+  // Starts music on first tap/click anywhere (mobile-safe)
+  document.addEventListener("pointerdown", tryPlay, { once: true });
+  tryPlay();
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      audio.muted = false;
+      audio.play().catch(() => {});
+    } else {
+      audio.muted = !audio.muted;
+    }
+    sessionStorage.setItem("bgMusicMuted", String(audio.muted));
+    btn.textContent = audio.muted ? "🔇" : "🔊";
+  });
+
+  // Save current position before moving between index.html and last.html
+  window.addEventListener("beforeunload", () => {
+    sessionStorage.setItem("bgMusicTime", String(audio.currentTime));
+  });
+})();
