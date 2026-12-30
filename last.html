@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>One Last Thing... 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@600;700&family=Noto+Serif+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-plum: #3b1c32;
+      --ink-soft: #542d47;
+      --ink-signature: #4c1d52;
+      --cream-glow: #f8efff;
+      --lavender-soft: #e6d4f7;
+      --lavender-muted: rgba(235, 217, 250, 0.85);
+      --gold-dust: rgba(244, 214, 160, 0.55);
+      --purple-accent: #7a2c91;
+      --ease-scroll: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #2b0f3f;
+      color: var(--cream-glow);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    }
+
+    /* Exact uploaded purple crumpled-paper background */
+    .bg-paper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("images/purple_bg.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* Subtle edge depth vignette keeping original purple hue intact */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(
+        ellipse at 50% 45%,
+        rgba(86, 26, 122, 0.0) 40%,
+        rgba(22, 5, 36, 0.42) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Subtle floating dust sparkles */
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Top bar with subtle Back button */
+    .top-nav {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: clamp(6px, 1.5vh, 14px);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 214, 255, 0.34);
+      background: rgba(42, 13, 62, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream-glow);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.25s var(--ease-soft), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+      box-shadow: 0 4px 16px rgba(15, 2, 26, 0.35);
+    }
+
+    .back-btn:hover {
+      background: rgba(74, 23, 108, 0.62);
+      border-color: rgba(242, 224, 255, 0.58);
+      transform: translateX(-2px);
+    }
+
+    .back-btn:active {
+      transform: scale(0.96);
+    }
+
+    .back-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main stage */
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 680px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2vh, 20px);
+    }
+
+    /* Page heading & subtitle */
+    .intro {
+      text-align: center;
+      padding: 0 8px;
+      animation: fadeDown 0.9s var(--ease-scroll) both;
+      transition: transform 0.7s var(--ease-scroll), opacity 0.6s var(--ease-soft);
+    }
+
+    .intro h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.95rem, 6.2vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.015em;
+      color: #faf2ff;
+      text-shadow:
+        0 2px 18px rgba(14, 2, 24, 0.62),
+        0 0 28px rgba(186, 128, 242, 0.28);
+    }
+
+    .intro .subtitle {
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.02rem, 3.1vw, 1.24rem);
+      font-weight: 400;
+      letter-spacing: 0.025em;
+      color: var(--lavender-muted);
+      text-shadow: 0 1px 10px rgba(16, 3, 28, 0.68);
+    }
+
+    /* Decorative subtle hairline flourish */
+    .flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      opacity: 0.72;
+    }
+
+    .flourish-line {
+      width: clamp(36px, 12vw, 68px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 214, 255, 0.75), transparent);
+    }
+
+    .flourish-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #e9d2ff;
+      box-shadow: 0 0 8px rgba(226, 188, 255, 0.7);
+    }
+
+    /* Letter interactive viewport */
+    .letter-area {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: clamp(290px, 52dvh, 460px);
+    }
+
+    /* ============================
+       CLOSED STATE: ROLLED SCROLL
+       ============================ */
+    .closed-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 20px 6px 10px;
+      transition: opacity 0.55s var(--ease-soft), transform 0.65s var(--ease-scroll);
+    }
+
+    .closed-view.is-hiding {
+      opacity: 0;
+      transform: scale(0.92) translateY(-18px);
+      pointer-events: none;
+    }
+
+    .closed-view.is-hidden {
+      display: none;
+    }
+
+    .rolled-trigger {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      width: min(92vw, 510px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      outline: none;
+      animation: floatGentle 4.8s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-scroll), filter 0.35s var(--ease-soft);
+    }
+
+    .rolled-trigger:hover {
+      transform: scale(1.035) translateY(-4px);
+    }
+
+    .rolled-trigger:active {
+      transform: scale(0.975);
+    }
+
+    .rolled-trigger:focus-visible {
+      outline: 2px solid rgba(235, 212, 255, 0.8);
+      outline-offset: 8px;
+    }
+
+    .rolled-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 28px rgba(10, 2, 18, 0.72));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Soft ambient aura behind the rolled scroll */
+    .rolled-trigger::before {
+      content: "";
+      position: absolute;
+      inset: 14% 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(206, 152, 255, 0.22) 0%, transparent 72%);
+      filter: blur(18px);
+      z-index: -1;
+      animation: pulseAura 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .tap-hint {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 212, 255, 0.28);
+      background: rgba(39, 12, 58, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #f0e2fc;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.98rem, 2.9vw, 1.12rem);
+      font-style: italic;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 18px rgba(12, 2, 22, 0.35);
+      animation: breatheText 2.8s ease-in-out infinite;
+      transition: background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+    }
+
+    .tap-hint:hover {
+      background: rgba(70, 22, 102, 0.56);
+      border-color: rgba(242, 222, 255, 0.52);
+    }
+
+    /* ============================
+       OPENED STATE: HANGING SCROLL
+       ============================ */
+    .opened-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: min(96vw, 560px);
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.6s var(--ease-soft), transform 0.7s var(--ease-scroll);
+    }
+
+    .opened-view.is-visible {
+      display: flex;
+    }
+
+    .opened-view.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Three-part scroll assembly so rollers stay razor crisp at every viewport */
+    .scroll-shell {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      filter: drop-shadow(0 22px 34px rgba(10, 2, 18, 0.76));
+    }
+
+    .scroll-cap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+      line-height: 0;
+    }
+
+    .scroll-cap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Middle parchment body that smoothly unrolls downward */
+    .scroll-body-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 0;
+      overflow: hidden;
+      background-image: url("images/scroll_mid.png");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: height 1.15s var(--ease-scroll);
+      margin-top: -2px;
+      margin-bottom: -2px;
+    }
+
+    /* Independent smooth vertical scroll container inside fixed parchment */
+    .letter-scroller {
+      position: absolute;
+      inset: 0;
+      /* Margins align neatly inside the parchment edges (12.2%..87.8%) */
+      padding: 20px 16.5% 28px 16.5%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      /* Soft top/bottom fade masks so text melts gracefully beneath the rollers */
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 6%,
+        #000 92%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 6%,
+        #000 92%,
+        transparent 100%
+      );
+      /* Subtle vintage plum scrollbar */
+      scrollbar-width: thin;
+      scrollbar-color: rgba(94, 42, 82, 0.42) transparent;
+    }
+
+    .letter-scroller::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter-scroller::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 18px 0;
+    }
+
+    .letter-scroller::-webkit-scrollbar-thumb {
+      background: rgba(94, 42, 82, 0.36);
+      border-radius: 999px;
+    }
+
+    .letter-scroller::-webkit-scrollbar-thumb:hover {
+      background: rgba(94, 42, 82, 0.56);
+    }
+
+    /* Letter content fades in gently after unrolling */
+    .letter-content {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-scroll);
+      color: var(--ink-plum);
+      font-family: 'Noto Serif Tamil', 'Latha', 'Nirmala UI', 'Tamil Sangam MN', Georgia, serif;
+      font-size: clamp(0.92rem, 2.75vw, 1.03rem);
+      line-height: 1.92;
+      letter-spacing: 0.005em;
+      text-align: left;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      padding-bottom: 16px;
+    }
+
+    .opened-view.is-text-ready .letter-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-content .opening-line {
+      font-family: 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
+      font-size: clamp(1.12rem, 3.3vw, 1.28rem);
+      font-weight: 700;
+      font-style: italic;
+      color: #4b1d3d;
+      line-height: 1.5;
+      margin-bottom: 1.25em;
+      padding-bottom: 0.7em;
+      border-bottom: 1px solid rgba(94, 42, 82, 0.18);
+    }
+
+    .letter-content p {
+      margin-bottom: 1.15em;
+      text-shadow: 0 0.5px 0 rgba(255, 248, 232, 0.45);
+    }
+
+    .letter-content p.pause-line {
+      font-weight: 500;
+      color: #4d1e42;
+      margin-top: 1.35em;
+      margin-bottom: 1.15em;
+    }
+
+    /* Handwritten Signature */
+    .signature-block {
+      margin-top: 2em;
+      padding-top: 1.2em;
+      border-top: 1px solid rgba(94, 42, 82, 0.2);
+      text-align: right;
+    }
+
+    .signature-label {
+      font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+      font-size: clamp(1.38rem, 4.2vw, 1.62rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-signature);
+    }
+
+    .signature-name {
+      font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+      font-size: clamp(1.62rem, 5vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #471654;
+      margin-top: 2px;
+    }
+
+    .closing-detail {
+      margin-top: 1.1em;
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(74, 34, 62, 0.85);
+    }
+
+    /* Subtle scroll cue inside bottom of parchment when user hasn't scrolled yet */
+    .scroll-cue {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(244, 224, 188, 0.88);
+      border: 1px solid rgba(94, 42, 82, 0.22);
+      color: #532645;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.82rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-soft);
+      box-shadow: 0 2px 8px rgba(68, 36, 18, 0.14);
+    }
+
+    .scroll-cue.is-shown {
+      opacity: 1;
+      animation: nudgeDown 2.2s ease-in-out infinite;
+    }
+
+    /* Subtle footer control beneath opened scroll */
+    .opened-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-soft) 0.35s;
+    }
+
+    .opened-view.is-text-ready .opened-actions {
+      opacity: 1;
+    }
+
+    .refold-btn {
+      background: rgba(42, 13, 62, 0.44);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(235, 214, 255, 0.28);
+      color: var(--lavender-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.94rem;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), transform 0.2s var(--ease-soft);
+    }
+
+    .refold-btn:hover {
+      background: rgba(74, 23, 108, 0.6);
+      border-color: rgba(242, 224, 255, 0.52);
+    }
+
+    .refold-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Subtle toast notification for Back navigation in standalone preview */
+    .toast {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 50;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(34, 9, 52, 0.88);
+      border: 1px solid rgba(232, 206, 255, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f6ecff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 28px rgba(8, 1, 16, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-soft), transform 0.35s var(--ease-scroll);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50% { opacity: 0.95; transform: scale(1.04); }
+    }
+
+    @keyframes breatheText {
+      0%, 100% { opacity: 0.78; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    @keyframes nudgeDown {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(3px); }
+    }
+
+    /* Responsive adjustments for smaller Android phones */
+    @media (max-width: 480px) {
+      body {
+        padding: max(12px, env(safe-area-inset-top)) 8px max(16px, env(safe-area-inset-bottom));
+      }
+
+      .letter-scroller {
+        padding: 16px 15.5% 24px 15.5%;
+      }
+
+      .letter-content {
+        font-size: 0.9rem;
+        line-height: 1.88;
+      }
+
+      .back-btn {
+        padding: 6px 13px;
+        font-size: 0.92rem;
+      }
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Exact uploaded purple crumpled-paper background -->
+  <div class="bg-paper" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Subtle Back button (returns directly to Page 1) -->
+  <nav class="top-nav" aria-label="Page navigation">
+    <button type="button" class="back-btn" id="backBtn" aria-label="Back to Page 1" onclick="window.location.href='index.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+      <span>Back</span>
+    </button>
+  </nav>
+
+  <main class="stage">
+    <!-- Page Introduction -->
+    <header class="intro">
+      <h1>One Last Thing... 💜</h1>
+      <p class="subtitle">Something I've been wanting to tell you...</p>
+      <div class="flourish" aria-hidden="true">
+        <span class="flourish-line"></span>
+        <span class="flourish-dot"></span>
+        <span class="flourish-line"></span>
+      </div>
+    </header>
+
+    <!-- Main Interactive Scroll Letter -->
+    <section class="letter-area" aria-label="Interactive birthday letter">
+      <!-- Initial Closed State -->
+      <div class="closed-view" id="closedView">
+        <button type="button" class="rolled-trigger" id="openScrollBtn" aria-label="Tap to open your letter">
+          <img
+            class="rolled-img"
+            src="images/rolled_scroll.png"
+            alt="A rolled vintage parchment letter tied with twine and a purple wax seal"
+            draggable="false"
+          >
+        </button>
+        <button type="button" class="tap-hint" id="tapHintBtn" aria-label="Tap to open your letter">
+          <span>Tap to open your letter</span>
+        </button>
+      </div>
+
+      <!-- Opened Hanging Scroll State -->
+      <div class="opened-view" id="openedView" aria-hidden="true">
+        <div class="scroll-shell">
+          <!-- Top Wooden Roller (Fixed) -->
+          <div class="scroll-cap" aria-hidden="true">
+            <img src="images/scroll_top.png" alt="" draggable="false">
+          </div>
+
+          <!-- Middle Parchment Body (Background fixed while Tamil text scrolls) -->
+          <div class="scroll-body-wrap" id="scrollBodyWrap">
+            <div class="letter-scroller" id="letterScroller" tabindex="0" aria-label="Love letter message">
+              <article class="letter-content" id="letterContent">
+                <p class="opening-line">Happy Birthday to someone who will always be special to me... ❤️</p>
+
+                <p>உன்னிடம் பேசுவதற்கு நிறைய வார்த்தைகள் இருந்தாலும், உன் முன்னால் வரும்போது எல்லாமே அமைதியாகிவிடுகிறது.</p>
+
+                <p>என்னுடைய மனதில் உனக்கென்று ஒரு இடம் இருக்கிறது. அந்த இடத்தைப் பற்றி உன்னிடம் ஏற்கனவே சொல்லியிருக்கிறேன். ஆனால் அந்த உணர்வுக்கு உன்னிடம் அதே மாதிரியான பதில் இல்லை என்பதையும் நான் புரிந்துகொண்டேன்.</p>
+
+                <p>உன்னுடைய முடிவை மாற்ற வேண்டும் என்று நான் நினைக்கவில்லை. உன்னை எந்த விதத்திலும் கஷ்டப்படுத்தவும் விரும்பவில்லை.</p>
+
+                <p class="pause-line">ஆனால் ஒன்று மட்டும் உண்மை...</p>
+
+                <p>உன்னைப் பிடித்திருக்கிறது என்று சொன்ன பிறகு, அந்த உணர்வை அவ்வளவு சீக்கிரம் மறந்துவிட முடியவில்லை.</p>
+
+                <p>உன்னிடம் பேசும் சில நிமிடங்கள், உன்னுடைய சின்னச் சின்ன விஷயங்கள், உன்னுடைய சிரிப்பு... இதெல்லாம் எனக்கு ஏனோ ரொம்ப ஸ்பெஷல்.</p>
+
+                <p>நீ என்னுடைய வாழ்க்கையில் காதலாக வரவில்லை என்றாலும், என்னுடைய மனதில் மறக்க முடியாத ஒரு மனிதராக இருக்கிறாய்.</p>
+
+                <p>சில நேரங்களில் நமக்குப் பிடித்தவர்களை நம்மால் நமக்கானவர்களாக மாற்றிக்கொள்ள முடியாது. அதற்காக அவர்களிடம் வைத்திருக்கும் அன்பு பொய்யாகிவிடாது.</p>
+
+                <p>உன்னிடம் எனக்கு எந்தக் கோபமும் இல்லை. எந்தக் குறையும் இல்லை. உன்னுடைய சந்தோஷம்தான் எனக்கு முக்கியம்.</p>
+
+                <p>இந்தப் பிறந்தநாளில் நீ ஆசைப்படும் எல்லாமே உனக்குக் கிடைக்க வேண்டும். வாழ்க்கையில் எவ்வளவு கஷ்டங்கள் வந்தாலும் உன்னுடைய சிரிப்பு மட்டும் மாறவே கூடாது.</p>
+
+                <p>ஒருவேளை உன்னுடைய வாழ்க்கையில் நான் ஒரு சிறிய நினைவாக மட்டுமே இருக்கலாம். ஆனால் என்னுடைய வாழ்க்கையில் நீ எப்போதும் மறக்க முடியாத ஒரு நினைவாக இருப்பாய்.</p>
+
+                <p class="pause-line">இன்னொரு முறை சொல்கிறேன்...</p>
+
+                <p>இனிய பிறந்தநாள் வாழ்த்துக்கள். உன்னை மனதார விரும்பும் ஒரு மனதிலிருந்து... 💜🖤</p>
+
+                <p>நம்முடைய உறவுக்கு ஏற்கனவே ஒரு அழகான பெயர் இருக்கிறது… அது உறவின்முறை. ஆனால் என் மனதில் உனக்கென்று இன்னொரு அழகான உணர்வும் இருக்கிறது. அதை உன்னிடம் எதிர்பார்ப்பாக வைக்க விரும்பவில்லை. நீ எப்போதும் என் வாழ்க்கையில் ஒரு ஸ்பெஷலான மனிதனாகவே இருப்பாய். நம்முடைய உறவு எப்போதும் அழகாகவும் அன்பாகவும் தொடர வேண்டும் என்பதுதான் என் ஆசை💜</p>
+
+                <p>இனிய பிறந்தநாள் வாழ்த்துக்கள்… எப்போதும் என் மனதிற்கு நெருக்கமான ஒருவரே! 💜</p>
+
+                <div class="signature-block">
+                  <div class="signature-label">With love,</div>
+                  <div class="signature-name">Hariniie 💜</div>
+                </div>
+
+                <div class="closing-detail">Always a special memory. 🖤</div>
+              </article>
+            </div>
+
+            <div class="scroll-cue" id="scrollCue" aria-hidden="true">Scroll slowly ↓</div>
+          </div>
+
+          <!-- Bottom Wooden Roller with Purple Wax Seal (Fixed below reading area) -->
+          <div class="scroll-cap" aria-hidden="true">
+            <img src="images/scroll_bot.png" alt="Vintage purple wax seal on parchment scroll" draggable="false">
+          </div>
+        </div>
+
+        <div class="opened-actions">
+          <button type="button" class="refold-btn" id="refoldBtn">Fold letter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

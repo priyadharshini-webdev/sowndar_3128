@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hey Cutie! — Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Noto+Serif+Tamil:wght@400;500;600&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  
+  <!-- Shared full-screen purple crumpled-paper background -->
+  <div class="paper-bg" aria-hidden="true"></div>
+
+  <!-- ================= PAGE 1: OPENING SCRAPBOOK ================= -->
+  <section class="site-page is-active" id="page1" aria-label="Birthday surprise opening page">
+    <img class="corner corner-tl" src="images/left_top.png" alt="" aria-hidden="true" />
+    <img class="corner corner-tr" src="images/right_top.png" alt="" aria-hidden="true" />
+    <img class="corner corner-bl" src="images/left_bottom.png" alt="" aria-hidden="true" />
+    <img class="corner corner-br" src="images/right_bottom.png" alt="" aria-hidden="true" />
+
+    <img class="wax-seal" src="images/heart_stamp.png" alt="" aria-hidden="true" />
+
+    <div class="hearts-layer" aria-hidden="true">
+      <img class="heart heart-1" src="images/heart.png" alt="" />
+      <img class="heart heart-2" src="images/heart.png" alt="" />
+      <img class="heart heart-3 heart-desktop-only" src="images/heart.png" alt="" />
+      <img class="heart heart-4" src="images/heart.png" alt="" />
+      <img class="heart heart-5" src="images/heart.png" alt="" />
+      <img class="heart heart-6 heart-desktop-only" src="images/heart.png" alt="" />
+      <img class="heart heart-7" src="images/heart.png" alt="" />
+      <img class="heart heart-8" src="images/heart.png" alt="" />
+    </div>
+
+    <div class="hero">
+      <h1 class="heading">HEY CUTIE!</h1>
+      <p class="subtitle">I made this especially for you<br />with loads of love</p>
+
+      <div class="kitten-wrap">
+        <img
+          class="kitten-sticker"
+          src="images/cat.png"
+          alt="Cute cream kitten wearing round glasses and a blue NY cap holding a tiny bouquet of lavender flowers"
+        />
+      </div>
+
+      <button type="button" id="p1NextBtn" class="next-btn-p1" aria-label="Go to Page 2 of the birthday surprise">
+        NEXT
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2: HAPPY BIRTHDAY ================= -->
+  <section class="site-page" id="page2" aria-label="Happy Birthday Page" hidden>
+    <div class="birthday-layout">
+      <div class="text-column">
+        <div class="greeting-block">
+          <h1 class="birthday-title">
+            <span>Happy</span>
+            <span>Birthday!</span>
+          </h1>
+        </div>
+
+        <div class="wish-block">
+          <p class="birthday-wish">
+            Wishing you a day filled with happiness, laughter, and beautiful memories. May this year bring you everything you've been hoping for. &#10084;&#65039;
+          </p>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <figure class="photo-frame">
+          <img
+            class="main-photo"
+            src="images/1st_pic.jpeg"
+            alt="Birthday photograph of a young man standing outdoors in the snow with open arms"
+          />
+        </figure>
+
+        <div class="next-wrap">
+          <button id="p2NextBtn" class="next-btn-p2" type="button" aria-label="Go to Page 3">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 3: CHILDHOOD SCRAPBOOK ================= -->
+  <section class="site-page" id="page3" aria-label="Birthday scrapbook page 3" hidden>
+    <div id="p3AmbientLayer" class="ambient-layer" aria-hidden="true"></div>
+    <canvas id="p3ConfettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="spread">
+      <!-- Left column: Pink instant camera + 3 childhood photos strip -->
+      <div class="camera-strip-col">
+        <div class="instant-camera" aria-hidden="true">
+          <svg viewBox="0 0 220 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Instant camera">
+            <path d="M56 38 C64 12, 156 12, 164 38 Z" fill="#f3c5ba" />
+            <rect x="14" y="28" width="192" height="114" rx="46" ry="46" fill="#f5cec4" />
+            <path d="M36 126 Q110 144 184 126 Q172 142 148 142 L72 142 Q48 142 36 126 Z" fill="#e8b8ac" opacity="0.7" />
+            <rect x="28" y="42" width="42" height="86" rx="18" fill="#f2c0b4" opacity="0.45" />
+            <rect x="44" y="48" width="22" height="32" rx="7" fill="#e7988b" />
+            <rect x="49" y="54" width="12" height="10" rx="3" fill="#fff6ee" opacity="0.85" />
+            <circle cx="55" cy="96" r="8" fill="#e7988b" />
+            <circle cx="55" cy="96" r="4.5" fill="#d97d72" />
+            <rect x="150" y="46" width="26" height="10" rx="5" fill="#fae5dc" />
+            <circle cx="110" cy="84" r="36" fill="#dfaba0" opacity="0.6" />
+            <circle cx="110" cy="82" r="33" fill="#c98580" />
+            <circle cx="110" cy="82" r="26" fill="#e7a69c" />
+            <circle cx="110" cy="82" r="21" fill="#2c2126" />
+            <circle cx="110" cy="82" r="14" fill="#3f3137" />
+            <circle cx="110" cy="82" r="8" fill="#22191d" />
+            <circle cx="102" cy="74" r="4.5" fill="#fff7f0" opacity="0.72" />
+            <circle cx="116" cy="89" r="2.2" fill="#f5cec4" opacity="0.55" />
+            <rect x="42" y="132" width="136" height="10" rx="5" fill="#4f333a" />
+          </svg>
+        </div>
+
+        <div class="strip-viewport">
+          <div class="photo-strip" aria-label="Three childhood photographs">
+            <figure class="photo-frame photo-frame--1">
+              <div class="photo-inner photo-inner--landscape">
+                <img src="images/2nd_Pic.jpeg" alt="Childhood photograph 1 of the birthday boy and me sitting together" />
+              </div>
+            </figure>
+
+            <figure class="photo-frame photo-frame--2">
+              <div class="photo-inner photo-inner--square">
+                <img src="images/3rd_pic.jpeg" alt="Childhood photograph 2 of us resting our chins on our hands" />
+              </div>
+            </figure>
+
+            <figure class="photo-frame photo-frame--3">
+              <div class="photo-inner photo-inner--square">
+                <img src="images/4th_pic.jpeg" alt="Childhood photograph 3 of us making peace signs" />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: Scalloped parchment note card, swan sticker, Next button -->
+      <div class="letter-col">
+        <div class="stamp-shadow">
+            <article id="p3StampCard" class="stamp-card" aria-label="Birthday scrapbook message">
+  <img class="stamp-svg" src="images/stamp.svg" alt="" aria-hidden="true" />
+              <defs>
+                <linearGradient id="p3PaperGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#faf2db" />
+                  <stop offset="55%" stop-color="#f6ecd2" />
+                  <stop offset="100%" stop-color="#efe2be" />
+                </linearGradient>
+                <mask id="p3StampCutout">
+                  <rect id="p3MaskBase" x="0" y="0" width="100%" height="100%" fill="#ffffff" />
+                  <g id="p3MaskNotches" fill="#000000"></g>
+                </mask>
+              </defs>
+              <rect id="p3PaperFill" x="0" y="0" width="100%" height="100%" fill="url(#p3PaperGrad)" mask="url(#p3StampCutout)" />
+            </svg>
+
+              <p id="p3NoteText" class="note-text" contenteditable="true" spellcheck="false" aria-label="Editable birthday message"></p>
+
+          </article>
+        </div>
+
+        <div class="footer-layer">
+          <div class="swan-sticker-wrap" id="p3SwanWrap">
+            <img class="swan-sticker" src="images/swan_sticker.png" alt="Decorative purple swan sticker" />
+          </div>
+
+          <button id="p3NextBtn" class="next-btn-p3" type="button" aria-label="Go to Page 4">
+            <span>Next</span>
+            <span class="next-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 4: INTERACTIVE TAMIL LETTER ================= -->
+ 
+  <script src="script.js"></script>
+</body>
+</html>
