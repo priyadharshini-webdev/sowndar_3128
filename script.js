@@ -74,8 +74,7 @@
   let p3RafId = null;
 
   function p3DrawStampEdge() {
-    // Safely skips dynamic SVG mask drawing when using <img src="images/stamp.svg">
-    if (!p3StampCard || !p3StampSvg || !p3MaskBase || !p3MaskNotches || !p3PaperFill || pages[3].hidden) return;
+    if (!p3StampCard || !p3StampSvg || !p3MaskBase || !p3MaskNotches || !p3PaperFill || !pages[3] || pages[3].hidden) return;
 
     const rect = p3StampCard.getBoundingClientRect();
     const w = Math.max(120, Math.round(rect.width));
@@ -313,6 +312,7 @@
   }
 
   function p3OnEnter() {
+    if (!pages[3]) return;
     pages[3].classList.add("is-entered");
     p3ResizeCanvas();
     p3DrawStampEdge();
@@ -351,231 +351,227 @@
       setTimeout(() => { window.location.href = "last.html"; }, 180);
     });
   }
-/* 4th page */
-(function () {
-      'use strict';
 
-      // Set this to your Page 1 filename (e.g., 'index.html' or 'page1.html') when hosting all 4 pages together
-      var PAGE_ONE_URL = 'index.html';
+  window.addEventListener("resize", function () {
+    if (pages[3] && !pages[3].hidden) {
+      p3ResizeCanvas();
+      p3DrawStampEdge();
+    }
+  });
 
-      var closedView = document.getElementById('closedView');
-      var openedView = document.getElementById('openedView');
-      var openScrollBtn = document.getElementById('openScrollBtn');
-      var tapHintBtn = document.getElementById('tapHintBtn');
-      var scrollBodyWrap = document.getElementById('scrollBodyWrap');
-      var letterScroller = document.getElementById('letterScroller');
-      var scrollCue = document.getElementById('scrollCue');
-      var refoldBtn = document.getElementById('refoldBtn');
-      var backBtn = document.getElementById('backBtn');
-      var toastEl = document.getElementById('toast');
+  /* =========================================================
+     4TH PAGE — INTERACTIVE TAMIL SCROLL LETTER
+     ========================================================= */
+  (function () {
+    "use strict";
 
-      var isOpened = false;
-      var isAnimating = false;
-      var toastTimer = null;
+    var PAGE_ONE_URL = "index.html";
 
-      function computeBodyHeight() {
-        var vh = window.innerHeight || 720;
-        var vw = window.innerWidth || 400;
-        // Reserve generous room for top nav, heading, top/bottom rollers, and fold button
-        var reserved = vw <= 480 ? 290 : 320;
-        var target = vh - reserved;
-        var minH = 250;
-        var maxH = 440;
-        return Math.max(minH, Math.min(maxH, Math.round(target)));
+    var closedView = document.getElementById("closedView");
+    var openedView = document.getElementById("openedView");
+    var openScrollBtn = document.getElementById("openScrollBtn");
+    var tapHintBtn = document.getElementById("tapHintBtn");
+    var scrollBodyWrap = document.getElementById("scrollBodyWrap");
+    var letterScroller = document.getElementById("letterScroller");
+    var scrollCue = document.getElementById("scrollCue");
+    var refoldBtn = document.getElementById("refoldBtn");
+    var backBtn = document.getElementById("backBtn");
+    var toastEl = document.getElementById("toast");
+
+    var isOpened = false;
+    var isAnimating = false;
+    var toastTimer = null;
+
+    function computeBodyHeight() {
+      var vh = window.innerHeight || 720;
+      var vw = window.innerWidth || 400;
+      var reserved = vw <= 480 ? 290 : 320;
+      var target = vh - reserved;
+      return Math.max(250, Math.min(440, Math.round(target)));
+    }
+
+    function updateScrollCue() {
+      if (!scrollCue || !letterScroller) return;
+      if (!isOpened) {
+        scrollCue.classList.remove("is-shown");
+        return;
       }
-
-      function updateScrollCue() {
-        if (!isOpened) {
-          scrollCue.classList.remove('is-shown');
-          return;
-        }
-        var canScroll = letterScroller.scrollHeight > letterScroller.clientHeight + 24;
-        var nearTop = letterScroller.scrollTop < 36;
-        if (canScroll && nearTop) {
-          scrollCue.classList.add('is-shown');
-        } else {
-          scrollCue.classList.remove('is-shown');
-        }
+      var canScroll = letterScroller.scrollHeight > letterScroller.clientHeight + 24;
+      var nearTop = letterScroller.scrollTop < 36;
+      if (canScroll && nearTop) {
+        scrollCue.classList.add("is-shown");
+      } else {
+        scrollCue.classList.remove("is-shown");
       }
+    }
 
-      function openLetter() {
-        if (isOpened || isAnimating) return;
-        isAnimating = true;
+    function openLetter() {
+      if (!closedView || !openedView || !scrollBodyWrap || !letterScroller || isOpened || isAnimating) return;
+      isAnimating = true;
 
-        // Step 1: Gracefully lift and fade the rolled scroll away
-        closedView.classList.add('is-hiding');
+      closedView.classList.add("is-hiding");
 
-        window.setTimeout(function () {
-          closedView.classList.add('is-hidden');
-          openedView.classList.add('is-visible');
-          openedView.setAttribute('aria-hidden', 'false');
-          letterScroller.scrollTop = 0;
+      window.setTimeout(function () {
+        closedView.classList.add("is-hidden");
+        openedView.classList.add("is-visible");
+        openedView.setAttribute("aria-hidden", "false");
+        letterScroller.scrollTop = 0;
 
-          // Step 2: Reveal the top & bottom rollers together, then unroll the parchment body
-          window.requestAnimationFrame(function () {
-            openedView.classList.add('is-revealed');
-
-            window.setTimeout(function () {
-              scrollBodyWrap.style.height = computeBodyHeight() + 'px';
-
-              // Step 3: Gently fade in the Tamil letter as the scroll finishes opening
-              window.setTimeout(function () {
-                openedView.classList.add('is-text-ready');
-                isOpened = true;
-                isAnimating = false;
-                updateScrollCue();
-                // Allow keyboard users to scroll immediately
-                try {
-                  letterScroller.focus({ preventScroll: true });
-                } catch (e) {
-                  // Ignore focus errors in restricted environments
-                }
-              }, 720);
-            }, 140);
-          });
-        }, 460);
-      }
-
-      function refoldLetter() {
-        if (!isOpened || isAnimating) return;
-        isAnimating = true;
-        scrollCue.classList.remove('is-shown');
-        openedView.classList.remove('is-text-ready');
-
-        window.setTimeout(function () {
-          scrollBodyWrap.style.height = '0px';
+        window.requestAnimationFrame(function () {
+          openedView.classList.add("is-revealed");
 
           window.setTimeout(function () {
-            openedView.classList.remove('is-revealed');
+            scrollBodyWrap.style.height = computeBodyHeight() + "px";
 
             window.setTimeout(function () {
-              openedView.classList.remove('is-visible');
-              openedView.setAttribute('aria-hidden', 'true');
-              closedView.classList.remove('is-hidden');
+              openedView.classList.add("is-text-ready");
+              isOpened = true;
+              isAnimating = false;
+              updateScrollCue();
+              try {
+                letterScroller.focus({ preventScroll: true });
+              } catch (e) {}
+            }, 720);
+          }, 140);
+        });
+      }, 460);
+    }
 
-              window.requestAnimationFrame(function () {
-                closedView.classList.remove('is-hiding');
-                isOpened = false;
-                isAnimating = false;
-              });
-            }, 380);
-          }, 760);
-        }, 280);
-      }
+    function refoldLetter() {
+      if (!closedView || !openedView || !scrollBodyWrap || !isOpened || isAnimating) return;
+      isAnimating = true;
+      if (scrollCue) scrollCue.classList.remove("is-shown");
+      openedView.classList.remove("is-text-ready");
 
-      function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.add('is-shown');
-        if (toastTimer) window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(function () {
-          toastEl.classList.remove('is-shown');
-        }, 3000);
-      }
+      window.setTimeout(function () {
+        scrollBodyWrap.style.height = "0px";
 
-      function goBackToPageOne() {
-        if (PAGE_ONE_URL) {
-          window.location.href = PAGE_ONE_URL;
-          return;
-        }
-        // If embedded in a parent 4-page site, notify it smoothly
-        if (window.parent && window.parent !== window) {
-          try {
-            window.parent.postMessage({ type: 'birthday:navigate', page: 1 }, '*');
-          } catch (e) {
-            // Safe fallback below
-          }
-        }
-        showToast('Returning to Page 1 💜 (Link PAGE_ONE_URL to your Page 1 file)');
-      }
+        window.setTimeout(function () {
+          openedView.classList.remove("is-revealed");
 
-      if (openScrollBtn) openScrollBtn.addEventListener('click', openLetter);
-      if (tapHintBtn) tapHintBtn.addEventListener('click', openLetter);
-      if (refoldBtn) refoldBtn.addEventListener('click', refoldLetter);
-      if (backBtn) backBtn.addEventListener('click', goBackToPageOne);
-      if (letterScroller) letterScroller.addEventListener('scroll', updateScrollCue, { passive: true });
+          window.setTimeout(function () {
+            openedView.classList.remove("is-visible");
+            openedView.setAttribute("aria-hidden", "true");
+            closedView.classList.remove("is-hidden");
 
-      window.addEventListener('resize', function () {
-        if (isOpened && scrollBodyWrap) {
-          scrollBodyWrap.style.height = computeBodyHeight() + 'px';
-          updateScrollCue();
-        }
-      });
-
-      // Subtle floating dust particles (low density so reading remains calm & focused)
-      var canvas = document.getElementById('particles');
-      var ctx = canvas && canvas.getContext && canvas.getContext('2d');
-      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var rafId = null;
-
-      if (ctx && !prefersReduced) {
-        var width = 0;
-        var height = 0;
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var dots = [];
-
-        function resizeCanvas() {
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
-          canvas.style.width = width + 'px';
-          canvas.style.height = height + 'px';
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function initDots() {
-          dots = [];
-          var count = width < 600 ? 18 : 28;
-          for (var i = 0; i < count; i++) {
-            dots.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              r: 1 + Math.random() * 1.9,
-              vx: (Math.random() - 0.5) * 0.14,
-              vy: -0.12 - Math.random() * 0.22,
-              alpha: 0.15 + Math.random() * 0.38,
-              phase: Math.random() * Math.PI * 2,
-              gold: Math.random() > 0.55
+            window.requestAnimationFrame(function () {
+              closedView.classList.remove("is-hiding");
+              isOpened = false;
+              isAnimating = false;
             });
-          }
+          }, 380);
+        }, 760);
+      }, 280);
+    }
+
+    function showToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add("is-shown");
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastEl.classList.remove("is-shown");
+      }, 3000);
+    }
+
+    function goBackToPageOne() {
+      if (PAGE_ONE_URL) {
+        window.location.href = PAGE_ONE_URL;
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: "birthday:navigate", page: 1 }, "*");
+        } catch (e) {}
+      }
+      showToast("Returning to Page 1 💜 (Link PAGE_ONE_URL to your Page 1 file)");
+    }
+
+    if (openScrollBtn) openScrollBtn.addEventListener("click", openLetter);
+    if (tapHintBtn) tapHintBtn.addEventListener("click", openLetter);
+    if (refoldBtn) refoldBtn.addEventListener("click", refoldLetter);
+    if (backBtn) backBtn.addEventListener("click", goBackToPageOne);
+    if (letterScroller) letterScroller.addEventListener("scroll", updateScrollCue, { passive: true });
+
+    window.addEventListener("resize", function () {
+      if (isOpened && scrollBodyWrap) {
+        scrollBodyWrap.style.height = computeBodyHeight() + "px";
+        updateScrollCue();
+      }
+    });
+
+    var canvas = document.getElementById("particles");
+    var ctx = canvas && canvas.getContext && canvas.getContext("2d");
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var rafId = null;
+
+    if (ctx && !prefersReduced) {
+      var width = 0;
+      var height = 0;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dots = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initDots() {
+        dots = [];
+        var count = width < 600 ? 18 : 28;
+        for (var i = 0; i < count; i++) {
+          dots.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1 + Math.random() * 1.9,
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: -0.12 - Math.random() * 0.22,
+            alpha: 0.15 + Math.random() * 0.38,
+            phase: Math.random() * Math.PI * 2,
+            gold: Math.random() > 0.55
+          });
         }
+      }
 
-        function tick(time) {
-          ctx.clearRect(0, 0, width, height);
-          for (var i = 0; i < dots.length; i++) {
-            var p = dots[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.y < -8) {
-              p.y = height + 8;
-              p.x = Math.random() * width;
-            }
-            if (p.x < -8) p.x = width + 8;
-            if (p.x > width + 8) p.x = -8;
+      function tick(time) {
+        ctx.clearRect(0, 0, width, height);
+        for (var i = 0; i < dots.length; i++) {
+          var p = dots[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
+          if (p.x < -8) p.x = width + 8;
+          if (p.x > width + 8) p.x = -8;
 
-            var twinkle = 0.65 + 0.35 * Math.sin(time * 0.0012 + p.phase);
-            var a = p.alpha * twinkle;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.gold
-              ? 'rgba(248, 224, 178, ' + a.toFixed(3) + ')'
-              : 'rgba(230, 194, 255, ' + a.toFixed(3) + ')';
-            ctx.fill();
-          }
-          rafId = window.requestAnimationFrame(tick);
+          var twinkle = 0.65 + 0.35 * Math.sin(time * 0.0012 + p.phase);
+          var a = p.alpha * twinkle;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? "rgba(248, 224, 178, " + a.toFixed(3) + ")"
+            : "rgba(230, 194, 255, " + a.toFixed(3) + ")";
+          ctx.fill();
         }
+        rafId = window.requestAnimationFrame(tick);
+      }
 
+      resizeCanvas();
+      initDots();
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(tick);
+
+      window.addEventListener("resize", function () {
         resizeCanvas();
         initDots();
-        if (rafId) window.cancelAnimationFrame(rafId);
-        rafId = window.requestAnimationFrame(tick);
+      });
+    }
+  })();
 
-        window.addEventListener('resize', function () {
-          resizeCanvas();
-          initDots();
-        });
-      }
-    })();
   window.goToPage = goToPage;
 })();
 
@@ -585,38 +581,45 @@
   if (!audio || !btn) return;
 
   const savedTime = parseFloat(sessionStorage.getItem("bgMusicTime") || "0");
-  const isMuted = sessionStorage.getItem("bgMusicMuted") === "true";
-
-  if (!isNaN(savedTime) && savedTime > 0) audio.currentTime = savedTime;
-  audio.muted = isMuted;
-  btn.textContent = isMuted ? "🔇" : "🔊";
-
-  function tryPlay() {
-    if (audio.paused) {
-      audio.play().then(() => {
-        btn.textContent = audio.muted ? "🔇" : "🔊";
-      }).catch(() => {});
-    }
+  if (!isNaN(savedTime) && savedTime > 0) {
+    audio.addEventListener("loadedmetadata", () => {
+      try { audio.currentTime = savedTime; } catch (e) {}
+    }, { once: true });
   }
 
-  // Starts music on first tap/click anywhere (mobile-safe)
-  document.addEventListener("pointerdown", tryPlay, { once: true });
-  tryPlay();
+  function updateIcon() {
+    btn.textContent = (!audio.paused && !audio.muted) ? "🔊" : "🔇";
+  }
 
+  function startMusic() {
+    audio.muted = false;
+    audio.play().then(updateIcon).catch((err) => {
+      console.log("Audio error:", err);
+      updateIcon();
+    });
+  }
+
+  // First tap anywhere EXCEPT the music button starts the song
+  function onFirstTap(e) {
+    if (btn.contains(e.target)) return;
+    startMusic();
+  }
+  document.addEventListener("click", onFirstTap, { once: true });
+
+  // Button toggles play/mute cleanly
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (audio.paused) {
-      audio.muted = false;
-      audio.play().catch(() => {});
+      startMusic();
     } else {
       audio.muted = !audio.muted;
+      updateIcon();
     }
-    sessionStorage.setItem("bgMusicMuted", String(audio.muted));
-    btn.textContent = audio.muted ? "🔇" : "🔊";
   });
 
-  // Save current position before moving between index.html and last.html
   window.addEventListener("beforeunload", () => {
     sessionStorage.setItem("bgMusicTime", String(audio.currentTime));
   });
+
+  updateIcon();
 })();
